@@ -5,6 +5,87 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhsc19 - lightbox quote removal - 2026-11-28
+
+- **Target:** homepage bh-sc2 lightbox, blockquote.sc-lb-quote
+- **Change:** removed the "I personally wear these every day..." blockquote
+  element entirely; card now flows from certification badges to features list.
+- **Verify:** quote text absent from served homepage bytes. Receipts row +1.
+
+## bhsexa1 + bhsexa1b + bhsexa1c - sexy batch A: view-source banner, streak + clock chips, gallery footer link - 2026-11-28
+
+- **Target:** homepage head, LED bay, footer, two new JS assets
+- **Change:** figlet "BRYAN HAMILTON" + "You read source. I like you already."
+  banner as a closed HTML comment in <head>; bh-streak.js (ship streak from
+  receipts ledger) + bh-clock.js (local-time footer chip, "still shipping"
+  11pm-5am) script tags; OG Gallery footer link under Receipts.
+- **Verify:** banner art + taglines inside a properly closed comment in served
+  bytes; both JS files serving at fixture byte sizes; chips render in LED bay
+  and footer. Receipts row +1.
+- **Lesson:** the builder held the full banner in a variable the template never
+  referenced - fixture asserted the always-ships marker, not the payload, so a
+  visibly broken page passed green. Rule: asserts verify payload CONTENT, and
+  comment-shaped injects assert BOTH opener and closer (bhsexa1 shipped raw
+  figlet text in <head>; browsers render stray head text at page top).
+
+## bhsexb1 - response-header deploy fingerprints - 2026-11-28
+
+- **Target:** .htaccess
+- **Change:** x-deployed-by: one-human, x-ship-rev: 2026-11-28-r1 (purge-
+  verification marker; every future deploy bumps it), x-ship-count: 177,
+  x-vibe: calibrated. Closes the loop on the CL caching thread: the revision
+  marker rides the normal cacheable surface.
+- **Verify:** curl -I shows all four x-* headers on plain AND cache-busted
+  fetches.
+
+## bhsexc1 - /og-gallery/ page - 2026-11-28
+
+- **Target:** new /og-gallery/ (og-gallery/index.html)
+- **Change:** 36-card wall built from og-manifest.json, every card linked to
+  its article. Full SAGA: canonical, og/twitter (og.php?a=og-gallery),
+  CollectionPage + ItemList(36) + BreadcrumbList JSON-LD, llms.txt + ai.txt
+  entries, sitemap url, IndexNow 200.
+- **Verify:** page live at 19,611 B, card image + article URLs spot-checked
+  200, all SAGA surfaces patched.
+
+## bhogfx1 - og-gallery literal newline fix - 2026-11-28
+
+- **Target:** /og-gallery/ card grid
+- **Change:** builder double-escaped the card loop's newlines, shipping 36
+  literal "\n" strings rendered as visible text. Two guarded passes (35
+  between-card literals + 1 after last card).
+- **Verify:** cache-busted fetch, literal \n count 0.
+- **Lesson:** a builder bug that escapes TEXT also escapes newlines - assert
+  byte-level escapes, not just element counts.
+
+## bhlcpfix1 - lightbox LCP fix - 2026-11-28
+
+- **Target:** homepage bh-sc2 lightbox img + <head>
+- **Change:** lightbox product img was loading=lazy inside a popup that opens
+  1.4s after DOMContentLoaded - it became the LCP element and its download only
+  started at popup open (mobile PSI 73-78, LCP 5.3s). Patch: loading=lazy ->
+  fetchpriority="high", plus <link rel=preload as=image> right after the hero
+  preload. X-Ship-Rev r1 -> r2, receipts row, IndexNow 200, self-delete.
+- **Verify:** served bytes show fetchpriority + preload marker; x-ship-rev r2;
+  receipts row; worker 404 after run.
+- **Lesson:** a delayed popup with a large image WILL steal the LCP slot - the
+  real remaining gate is the popup's own open timer (element render delay),
+  which only a popup delay cut or popup removal (Dec 24 planned) can reclaim.
+
+## bhlightsfx1 - random christmas-light flicker - 2026-11-28
+
+- **Target:** homepage sc-bulbs string over the lightbox offer card
+- **Change:** every bulb shared one 1.5s scblink sine (position-staggered =
+  metronome wave). Now each bulb gets one of 3 irregular keyframe variants
+  (scfx-a stutter-fade, scfx-b cut-out-and-recover, scfx-c slow breathing), a
+  random 1.1-3.3s duration, and a negative random delay so the string is
+  desynced from t=0. Reduced-motion rule untouched.
+- **Verify:** served CSS has all three scfx keyframes + randomized animation
+  line; served JS has the variant/duration/delay randomizer. Receipts row +1.
+- **Lesson:** CSS-only randomness = variant switching in the JS that already
+  builds the bulbs; negative delays make a random-looking string instantly,
+  no ramp-up artifact.
+
 ## bh-clnum5 - medal statics 2/10/50 -> 2/10/51 - 2026-11-24
 
 - **Target:** homepage medal strip (aria-label, medal tooltip, bronze count-up)
