@@ -5,6 +5,26 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhsnow1 - snow in the lightbox blackout - 2026-11-28
+
+- **Target:** homepage bh-sc2 lightbox backdrop (.sc-lb)
+- **Change:** two pure-CSS flake layers in .sc-lb::before/::after - above the
+  #04060a blackout, behind the offer card, below the lights string. Layer A:
+  26 small flakes, blur(1px), 26s fall. Layer B: 15 bigger/brighter flakes,
+  15s fall, -7s delay. Box-shadow flake fields with a seamless 120vh wrap
+  cycle and a gentle horizontal sway keyframe (translate3d), so it snows
+  continuously with no visible loop point. No JS, no asset bump; dies with
+  the popup on Dec 24. prefers-reduced-motion: no snow.
+  X-Ship-Rev r5->r6, receipts row, IndexNow 200, self-delete.
+- **Verify:** cache-busted fetch: bh-sc-snow block in served bytes
+  (416,160 -> 420,706 B), both sc-snow keyframes, zero leftover
+  placeholders, x-ship-rev: 2026-11-28-r6, receipts row, worker 404.
+- **Lesson:** for a fixed overlay with its own z-index (9999), the stacking
+  context is already established - pseudo-children at z-index:-1 paint above
+  the element's own background but below in-flow card content, no new wrapper
+  needed. Box-shadow flake fields need each flake duplicated at Y-120vh so
+  the translate cycle wraps without a visible reset.
+
 ## bhstart1 - /web-developer/ start-here strip - 2026-11-28
 
 - **Target:** web-developer/index.html (LED availability row)
