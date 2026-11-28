@@ -5,6 +5,24 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhstart1 - /web-developer/ start-here strip - 2026-11-28
+
+- **Target:** web-developer/index.html (LED availability row)
+- **Change:** "Start here:" strip directly under the ACCEPTING PROJECTS
+  LEDs - three pinned war stories: LCP 7.0s->2.3s takedown,
+  self-verifying deploy workers, 1,000 pages zero rich-result warnings.
+  X-Ship-Rev r4->r5, receipts row, IndexNow 200, self-delete.
+- **Verify:** cache-busted fetch: strip in served bytes (34,256 -> 34,971 B,
+  +715 = the strip), x-ship-rev: 2026-11-28-r5 header, receipts row,
+  worker 404 after run.
+- **Lesson:** v1 DRY-FAILed with READ FAIL - it targeted web-developer.html
+  flat at root. Served-URL-as-filename is the trap: any /slug/ URL is
+  slug/index.html on disk; grep notes for a file's real path before writing
+  any worker path. Also rebuilt the needle ASCII-only positional
+  ('ACCEPTING PROJECTS' + next </div>, distance-capped) - the v1 ledrow
+  exact-match carried a U+00B7 middle dot, the same character that mangled
+  in transit on WD-SEXY1.
+
 ## bhsc19 - lightbox quote removal - 2026-11-28
 
 - **Target:** homepage bh-sc2 lightbox, blockquote.sc-lb-quote
