@@ -5,6 +5,37 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhgifts1 - corner presents while the lightbox is open - 2026-11-28
+
+- **Target:** homepage bh-sc2 lightbox (screen corners, OUTSIDE the card)
+- **Change:** two fixed CSS-drawn present boxes - red/gold left, green/gold
+  right, each with a lid (::before) and a three-loop bow (::after) - at the
+  absolute screen corners (26px, mobile 10px), z-index 10000 (above the
+  blackout at 9999, below the lights string), pointer-events: none, gated on
+  html.sc-lb-open. Gentle 3.2s bob with opposite phases and a 2.5deg tilt;
+  reduced-motion = static. Dies with the popup Dec 24.
+  X-Ship-Rev r7->r8, receipts row, IndexNow 200, self-delete.
+- **Verify:** cache-busted fetch: both class="bh-gift bh-gift-l/r" elements
+  inside the sc-lightbox container, bh-gifts1-css block in head, receipts row,
+  worker 404. Fixture-tested against BOTH host states (pre- and post-snow2)
+  so run order could not break the inject.
+- **Lesson:** when a worker injects inside a container that another pending
+  worker also targets, fixture against every in-flight host state - needle on
+  the container tag, not on the sibling element, keeps order irrelevant.
+
+## bhsnow2 - heavier lightbox snow (3 layers) - 2026-11-28
+
+- **Target:** homepage bh-sc2 lightbox backdrop (.sc-lb)
+- **Change:** replaced the bh-snow1 block wholesale. Layer A 26->44 small
+  slow flakes (24s), layer B 15->24 medium (14s), NEW layer C: 12 large
+  bright fast flakes (9s, -3s delay) on an injected <i class="bh-snowc">
+  inside .sc-lb (pseudo-elements cap at two per element). Same seamless
+  120vh wrap + sway; dies with the popup Dec 24.
+  X-Ship-Rev r6->r7, receipts row, IndexNow 200, self-delete.
+- **Verify:** cache-busted fetch: all three sc-snow keyframes, bh-snowc
+  element present, zero leftover placeholders, x-ship-rev r7, receipts row,
+  worker 404.
+
 ## bhsnow1 - snow in the lightbox blackout - 2026-11-28
 
 - **Target:** homepage bh-sc2 lightbox backdrop (.sc-lb)
