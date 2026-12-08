@@ -5,6 +5,225 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## djc-wrapped1 - The DJ Calendar Wrapped 2026 - 2026-12-08
+
+- **Target:** new /wrapped/ on thedjcalendar.com
+- **Change:** year-in-review page styled as a present - gift-box hero,
+  tap-to-unwrap, cyan ribbon; overlay is hero-only, content in the DOM always
+  (SEO-safe). Stats computed live from djs.json + events.json with a 1h cache:
+  814 shows / 386 cities / 609 venues / 99 artists (Aug 20-Dec 31); #1 John
+  Summit (28), top city Ibiza (20), top venue UNVRS (10). Gift-box OG card,
+  seo.php llms line, bs_sitemaps entry, IndexNow.
+- **Verify:** /wrapped/ 200 19,320 B (re-fetched Dec 8).
+
+## djc-rapsite1 + djc-rapfill1 - /rap subsite - 2026-12-08
+
+- **Target:** new /rap/ on thedjcalendar.com
+- **Change:** 61 static artist pages + hub - photos, track rows, DJC-card UI,
+  mirroring the DJ Calendar. Data in rap_data.json (61 artists / 51 Songkick
+  events, geocoded, 0 missing coords), read live at runtime.
+- **Verify:** /rap/ hub 200 (88,831 B re-fetched Dec 8), artist links resolve.
+
+## djc-rapfix1 - /rap pretty URLs - 2026-12-08
+
+- **Target:** .htaccess
+- **Change:** injected `RewriteRule ^rap(/|$) - [L]` before the prototype
+  block so /rap/<artist>/ serves the static pages; removed leftover
+  djc-peek1.php.
+- **Verify:** artist URLs resolve; worker ran + self-deleted Dec 8.
+
+## djc-rapvis1 - /rap card visibility fix - 2026-12-08
+
+- **Change:** /style.css sets .dj-card{opacity:0} for the homepage
+  scroll-reveal; static /rap pages load no rack.js, so all cards stayed
+  invisible forever. Injected an opacity:1 override before the first
+  </style> in all 62 /rap html files.
+- **Verify:** 62/62 patched; hub grid + artist page render fully.
+- **Lesson:** any static page reusing the site's .dj-card markup MUST get a
+  visibility override or rack.js - opacity:0 is the base state.
+
+## djc-rapplay1 - /rap play buttons - 2026-12-08
+
+- **Target:** all 61 /rap artist pages
+- **Change:** PLAY buttons (button.rap-play[data-preview]); baked Deezer
+  preview URLs expire within hours, so a click with exp<now+600s re-fetches a
+  fresh preview via Deezer JSONP (exact -> substring -> first title match);
+  play/pause toggle, one at a time.
+- **Verify:** shipped + verified Dec 8; worker self-delete runs clean.
+
+## djc-raphover3 - /rap hub hover-play EQ - 2026-12-08
+
+- **Change:** real DJC homepage EQ on /rap hub cards - Web Audio analyser
+  (fftSize 64), 8 gradient bars, audio.crossOrigin='anonymous' (Deezer CDN
+  serves CORS), progress bar in .dj-card-track (style verbatim from
+  app-main.js). v2 shipped broken: payload injected as RAW TEXT without its
+  <script> wrapper - never executed. v3 strips the raw-text block and injects
+  a wrapped payload.
+- **Verify:** raphover marker in served hub bytes (re-fetched Dec 8).
+- **Lesson:** an injected payload without its <script> wrapper is dead text
+  that still "ships" - assert the wrapper, not just the block.
+
+## djc-otfill1/2/3 - outreach tracker fill - 2026-12-08
+
+- **Target:** bs_outreach_artists + bs_outreach_orgs (guarded DB fills)
+- **Change:** 39 artist rows -> 38 with contact data (20 verified YES), orgs
+  27 -> 32 rows, sourced from official sites + agency rosters (RLM, Wasserman,
+  CAA, IAG, Connected...). Pre-backup files on server; only gap: Claptone
+  (emails JS-rendered, no mailto in raw HTML).
+- **Verify:** all three GO'd + self-deleted; backups
+  bs_outreach_prebackup_20261208_*.txt.
+- **Lesson:** DB guards must match real placeholder pre-states; notes columns
+  may be pre-populated -> append, never assume empty.
+
+## planmap2 - /plan/ map tiles keyed - 2026-12-08
+
+- **Target:** /plan/ (STATIC /plan/index.html)
+- **Change:** inserted the keyed dark_all tile URL
+  (cb1_2g5f_1_f040ca9f6eab7604a6e9f112), bs_sitemaps /plan lastmod, IndexNow.
+  planmap1 failed safe first - it scanned only /plan/*.php+*.js and the page
+  is static .html (same /writing/ pattern).
+- **Verify:** keyed URL in served HTML + 25/25 keyed tile requests, 0 errors,
+  clean dark map (Dec 8).
+- **Lesson:** check for static index.html FIRST on any DJC subdir page; scan
+  ALL extensions when probing.
+
+## bh-status1 + bh-statband1 + bh-term1 + bh-dcplug1 - homepage baller batch - 2026-12-07
+
+- **Target:** homepage (about/projects sections) + 2 new assets
+- **Change:** live status strip (persistent bh-status.php endpoint: DJC curl
+  HEAD check + last receipts ship + PSI SEO, 5-min disk cache) before #about;
+  count-up band 25+/34/2.3s/100 before #projects; ~ keyboard terminal
+  ('sudo hire bryan' -> /book/); live dj-card demo on the dj-card-preview case
+  study (click-to-play Titanium preview, CORS-proven).
+- **Verify:** strip + terminal markers in served homepage, bh-status.php 200,
+  bronze band live (re-fetched Dec 8).
+
+## bh-playbook1 + bh-playbook2 + bh-playbook3 - /playbook/ looseleaf rebuild - 2026-12-07
+
+- **Target:** new /playbook/ + og.jpg
+- **Change:** shipped as a designed page (how Bryan works, results +
+  guarantee, 6 illustrated figures, OG card), then rewritten hand-drawn on
+  notebook paper (red/blue rules, hole punches, ink figures, handwriting
+  fonts), then og.jpg redrawn to match the paper style.
+- **Verify:** /playbook/ 200 27,297 B (re-fetched Dec 8); receipts rows x3.
+
+## bh-bronze72 + bh-clpurge1 - Coder Legion bronze -> 72 - 2026-12-07
+
+- **Target:** homepage medal statics + bh-cl-live.php cache
+- **Change:** bronze static fallback spots -> 72 (aria/tooltip/count-up);
+  bh-clpurge1 deletes bh-cl-cache.json and re-hits the endpoint - the proxy's
+  60-min cache AND CL's own edge were both serving stale 71.
+- **Verify:** homepage data-to="72" + "72 bronze" live (re-fetched Dec 8).
+- **Lesson:** two caches can lie at once - purge ours, let the source's edge
+  self-heal within its TTL.
+
+## bh-psidesk + bh-psifix - PSI badge flips to desktop - 2026-12-06
+
+- **Target:** footer PSI badge + psi-fetch.php daily cron
+- **Change:** badge was overlaying MOBILE scores (perf 68); bh-psidesk
+  flipped psi-scores.json source to desktop (87/91/96/100, measured Dec 5 on
+  pagespeed.web.dev Desktop) + index.html static block; bh-psifix flipped the
+  daily cron to desktop strategy.
+- **Verify:** psi-scores.json serves desktop scores; worker self-deleted;
+  Dec 6 cron run confirmed desktop.
+- **Lesson:** the badge's static numbers are a fallback only - the live truth
+  is psi-scores.json; check it before trusting the footer.
+
+## bh-bksunblk + bh-trustrev + bh-lyrx9rm - Dec 6 cleanups - 2026-12-06
+
+- **Target:** /book/ bookings, homepage trust strip, homepage lyrics remnants
+- **Change:** Sunday Dec 6 11:00-18:30 blocked as UNAVAILABLE on /book/
+  (Bryan's "add sunday" meant unavailable, not open - 16 keys written); trust
+  strip reordered OUTFRONT Media -> Cellebrite -> Jackson Hewitt -> NY Daily
+  News; removed the rejected lyrics-overlay end markers.
+- **Verify:** all 16 keys in live bookings.json; strip order live; 0 lyrx9
+  end-markers. All Dec 5-6 handoffs closed.
+
+## bh-wrt30 + bh-wrt30c - article #37: The ID Column Lied - 2026-12-05
+
+- **Target:** new /writing/the-id-column-lied/
+- **Change:** DJC API join bug story (events.artist_id stale, 236/855
+  matched, slug-prefix regex join = 855/855), "Anatomy of a One-Man SaaS" #10;
+  hub card + chip 36->37, full SAGA. CL cut #10 = post 37322, series 227
+  attached, canonical line live.
+- **Verify:** article 200, hub chip 37, llms/ai/sitemap/receipts rows, og.php
+  200, IndexNow pinged.
+- **Lesson:** /writing/ URLs are STATIC .html files (hub index.html,
+  slug/index.html - DirectoryIndex prefers .html); and a fixture built from
+  the RENDERED hub page carries phantom needles - raw server source only.
+
+## bh-og2 - designed OG card for article #37 - 2026-12-05
+
+- **Target:** /writing/the-id-column-lied/ og refs
+- **Change:** static designed 1200x630 og.jpg (dark #0a0f14, cyan kicker,
+  terminal visual, EQ bars); og:image/twitter:image/JSON-LD flipped off the
+  og.php generic fallback.
+- **Verify:** og.jpg live, 3 refs flipped (Dec 5).
+
+## djc-heat1 - /heat/ momentum leaderboard - 2026-12-05
+
+- **Target:** new /heat/ on thedjcalendar.com
+- **Change:** artist momentum computed live from tour data, 7/30/90-day
+  windows + cities tab, designed OG card, full SAGA.
+- **Verify:** /heat/ 200 (re-fetched Dec 8); receipts row.
+
+## djc-plan1 - /plan/ Build My Weekend - 2026-12-05
+
+- **Target:** new /plan/ on thedjcalendar.com
+- **Change:** trip planner - Leaflet map, city/radius picker, weekend filter,
+  ICS export, designed OG card, full SAGA.
+- **Verify:** /plan/ 200 (re-fetched Dec 8); receipts row.
+
+## djc-drops1 - /data/ monthly data drops - 2026-12-05
+
+- **Target:** new /data/ on thedjcalendar.com
+- **Change:** open-data snapshots - frozen 2026-12 copies + changelog,
+  Dataset JSON-LD, full SAGA.
+- **Verify:** /data/ 200 (re-fetched Dec 8); receipts row.
+
+## bh-ask1 + bh-ask2 - /ask/ sourced-answer engine - 2026-12-05
+
+- **Target:** new /ask/ on bryanhamilton.info
+- **Change:** answers sourced from an 18-fact facts.json base, designed OG
+  card, full SAGA. v1 misstated Bryan as a DJ ("25+ years behind the decks",
+  FAQ "Does Bryan still DJ? Yes") - bh-ask2 same day: NOT A DJ; he is the
+  developer/founder, an avid music fan. "Is Bryan a DJ?" chip x2 live.
+- **Verify:** /ask/ 200 (re-fetched Dec 8); no behind-the-decks text.
+- **Lesson:** an AI-answer page ships with its fact base as content review -
+  every fact is a claim on a live URL.
+
+## bh-metrics1 - /api/metrics.json - 2026-12-05
+
+- **Target:** new /api/metrics.json
+- **Change:** public open-JSON endpoint - receipts count, verified deploys,
+  articles, repos, DJC 99 artists / 855 events, read from the same ledgers
+  the site keeps.
+- **Verify:** /api/metrics.json 200 (re-fetched Dec 8); receipts rows logged
+  for all 5 PENTA workers.
+
+## bh-homeask1 - /ask/ homepage teaser - 2026-12-05
+
+- **Target:** homepage after FAQ section
+- **Change:** Ask My Site teaser card.
+- **Verify:** receipts row.
+
+## bh-lyrx1..9 - synced lyrics arc: shipped and pulled - 2026-12-05
+
+- **Target:** homepage preview player (marquee/footer)
+- **Change:** karaoke-style synced lyrics (LRCLIB) through five iterations -
+  footer now-playing card, hover overlay, play()-wrapper hooks - full-page
+  overlay PULLED at Bryan's call the same day (took over the page, broke the
+  site feel); bh-lyrx9rm removed the end-markers.
+- **Verify:** receipts rows x6; removal verified 0 markers Dec 6.
+- **Lesson:** an overlay that takes over the page reads as breakage no matter
+  how good the feature is - pulled at the owner's call, never re-pitched.
+
+## bh-psidesk - PSI desktop flip (see bh-psifix entry) - 2026-12-05
+
+- **Note:** ran Dec 5 ~23:02 (psi-scores.json -> desktop, index.html static
+  block flipped); folded into the Dec 6 bh-psifix entry above for the full
+  story.
+
 ## bh-og1 - designed OG cards for the three partnership pages - 2026-12-05
 
 - **Target:** /loop/, /earpeace/, /monos/ index.php (og/twitter refs) + new og.jpg per page
@@ -131,6 +350,43 @@ Every entry: worker, date, target, change, verification method.
 - **Verify:** /loop/ 200, product.jpg 200 image/jpeg, deals-loop card
   resolves.
 
+## bh-recyear1 - /2026/ year in receipts - 2026-12-03
+
+- **Target:** new /2026/ on bryanhamilton.info
+- **Change:** year-in-receipts page cloned off the receipts chrome - stats
+  computed LIVE from receipts/index.html at GO time (244 receipts, BH/DJC
+  split, monthly counts), nothing hand-written; og.php?a=2026 renders on the
+  fly.
+- **Verify:** receipts row; page live.
+
+## bh-wrt28 - article #28: I Replaced Calendly With a JSON File - 2026-12-03
+
+- **Target:** new /writing/i-replaced-calendly-with-a-json-file/
+- **Change:** the /book/ scheduler story (JSON bookings + ICS feed vs
+  Calendly); hub card + AGO card drift fix, full SAGA.
+- **Verify:** page 200 w/ canonical + 2 ld+json; receipts row.
+
+## bh-wrt29 - article #29: Anker x Tomorrowland - 2026-12-03
+
+- **Target:** new Anker x Tomorrowland article
+- **Change:** "The Ultimate Connection lands in Thailand" - the
+  article-as-README repo cut; hub card + phantom JSON-LD node removed, full
+  SAGA.
+- **Verify:** receipts row; 35/35 JSON-LD nodes clean, article 200.
+
+## bh-tml1 + bh-tml2 + bh-tml3 - Anker x Tomorrowland homepage bridge - 2026-12-03
+
+- **Target:** homepage, above the Space One card
+- **Change:** Tomorrowland tie-in bridge: deal-card strip with mono kicker
+  (tml1), restyle (tml2), spacing polish (tml3).
+- **Verify:** receipts rows x3.
+
+## bh-chefq1 - chef banner tooltip - 2026-12-03
+
+- **Target:** homepage Hoedown Chef banner
+- **Change:** Shawn Carter ref -> quoted frying-pan line in the tooltip.
+- **Verify:** receipts row.
+
 ## bh-nlfix2 - hub cards + rss literal-\n cleanup - 2026-12-03
 
 - **Target:** /holiday-gear-guide/ hub cards + rss items
@@ -158,6 +414,107 @@ Every entry: worker, date, target, change, verification method.
   a Space One Pro purchase) + tour-tracking blurb; dev.to and Coder Legion
   cuts carry the same line.
 - **Verify:** disclosure present once per surface.
+
+## bh-straynl1 - homepage stray \n fix - 2026-12-02
+
+- **Target:** homepage
+- **Change:** literal \n text node at page bottom removed.
+- **Verify:** tail clean; receipts row.
+
+## bh-djcreel1 + djc-djcreel1 - reel video lightboxes (BH + DJC) - 2026-12-02
+
+- **Target:** BH homepage + DJC homepage
+- **Change:** homepage reel swapped to the DJ Calendar video, plays before
+  the Christmas deal popup (BH); DJC got the same reel video lightbox, opens
+  ~900ms after load (djc-djcreel1).
+- **Verify:** receipts rows; live lightboxes.
+
+## bh-reelvid1 - reel video back to Bryan Hamilton - 2026-12-02
+
+- **Target:** homepage lightbox
+- **Change:** video + poster swapped back to the Bryan Hamilton reel, caption
+  removed.
+- **Verify:** receipts row; live video.
+
+## bh-dvdtime1 - DVD screensaver idle 60s -> 120s - 2026-12-02
+
+- **Target:** rack.js v56 -> v57
+- **Change:** idle timeout doubled.
+- **Verify:** served rack.js v57.
+
+## bh-tools3x1 - /audit/ /status/ /cv/ tool pages - 2026-12-02
+
+- **Target:** 3 new pages
+- **Change:** /audit/ AI-legibility checker, /status/ live uptime checks,
+  /cv/ print-ready resume - all with full SAGA.
+- **Verify:** pages live; receipts row.
+
+## bh-foot3x1 - footer +3 tool links - 2026-12-02
+
+- **Target:** homepage footer
+- **Change:** links to /audit/, /status/, /cv/.
+- **Verify:** receipts row; per-change done-checks (a whole-GO short-circuit
+  had skipped pending change 2 in v1).
+
+## bh-labpk1 - /now/, /lab/ + ICS feed - 2026-12-02
+
+- **Target:** new /now/ + /lab/ hub + /book/feed.php
+- **Change:** now page, lab hub with 5 vanilla-JS toy pages, /book/feed.php
+  calendar feed of taken slots, footer Lab + Now links.
+- **Verify:** receipts row; pages live.
+
+## bh-labfx1 - lab toys wired - 2026-12-02
+
+- **Target:** the 5 /lab/ toy pages
+- **Change:** shipped pages had no JS engines - injected the oscilloscope,
+  EQ, fader, VFD clock and DVD screensaver scripts.
+- **Verify:** receipts row; toys run.
+
+## bh-chatmail2 - chat email notifications restored - 2026-12-02
+
+- **Target:** chat-mailer.php
+- **Change:** live-chat switch had silenced the mailer - visitor chat
+  messages now ALSO email hello@ again (fire-and-forget) alongside the
+  backstage thread.
+- **Verify:** receipts row.
+
+## bh-wrt27 - article #27: the AGO piece - 2026-12-02
+
+- **Target:** new /writing/stop-optimizing-pages-start-optimizing-facts/
+- **Change:** "Stop Optimizing Pages. Start Optimizing Facts." -
+  answer-generator optimization audit story; hub BlogPosting entry (JSON-driven
+  hub - inserting the JSON entry IS the card), llms/ai, sitemap, receipts,
+  IndexNow.
+- **Verify:** article live; fixture 404/DRY/GO/idempotent.
+
+## bh-artfx1 - article #27 body repair - 2026-12-02
+
+- **Target:** /writing/stop-optimizing-pages-start-optimizing-facts/
+- **Change:** body had been spliced INSIDE a facts <code> tag (offsets
+  computed before string replacements) - whole body rendered mono 13px, more-
+  cards eaten. Rebuilt the region between anchors, fixed stale
+  article:published_time x2.
+- **Verify:** corruption gone, 7/7 sections, 5/5 h2 ids, 2 more-cards, og.php
+  card 200.
+- **Lesson:** never splice by offsets computed before other string
+  replacements - recompute needles on the FINAL string; and JSON-LD-parse
+  passes are not enough - assert DOM nesting and no template leftovers.
+
+## bh-book3..8 - /book/ polish batch - 2026-12-01
+
+- **Target:** /book/ scheduler
+- **Change:** six-pass polish: working-hours block (11:00-18:30 ET Dec 2-14,
+  bh-book3), taken-slot red styling (bh-book4), copy finisher (bh-book5),
+  intro polish (bh-book6), fair-warning red (bh-book7), tomorrow-label fix -
+  day headings showed tomorrow for every day, DateTime mutation bug
+  (bh-book8).
+- **Verify:** receipts rows x6.
+
+## bh-bookics1 - /book/ .ics calendar invites - 2026-12-01
+
+- **Target:** /book/ booking emails
+- **Change:** emails now carry a METHOD:REQUEST .ics attachment.
+- **Verify:** receipts row.
 
 ## bh-dealog1 - /deals/ holiday og image - 2026-12-01
 
