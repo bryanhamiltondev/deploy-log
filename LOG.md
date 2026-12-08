@@ -5,6 +5,172 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bh-og1 - designed OG cards for the three partnership pages - 2026-12-05
+
+- **Target:** /loop/, /earpeace/, /monos/ index.php (og/twitter refs) + new og.jpg per page
+- **Change:** each page's og:image + twitter:image flipped off the generic
+  og.php?a=<slug> fallback (og.php does not know partnership slugs - it
+  rendered the default "Full-Stack Web Engineer" card) to a static 1200x630
+  og.jpg: generated brand product shot (Loop teal plugs in case + festival
+  crowd / Earpeace orange lanyard plugs + ticket + wristband / Monos sage
+  carry-on + leather duffel), dark scrim, "THE DJ CALENDAR x BRAND" kicker in
+  the page accent, headline from the page h1, EQ bars motif. Earpeace headline
+  auto-fit 58->50px after right-edge clipping. PIL recipe: scale to 1200 wide,
+  keep-BOTTOM crop to 630 (products sit low).
+- **Verify:** /loop/og.jpg + /earpeace/og.jpg + /monos/og.jpg all 200
+  image/jpeg 1200x630 (84.8 / 109.5 / 67.8 KB); backups .bhog1-bak on each
+  index.php; worker self-deleted 404.
+
+## bh-mu7 - Monos 15% off sitewide goes live - 2026-12-04
+
+- **Target:** /deals/ card + JSON-LD + meta, /holiday-gear-guide/ hub
+- **Change:** Monos holiday sitewide discount (15%, no code) - card updated
+  and moved to the live section, outbound monos.com.
+- **Verify:** receipts row; card in live section.
+
+## bh-mu6 - homepage all-deals pill - 2026-12-04
+
+- **Target:** homepage deal block
+- **Change:** deal block collapsed into one pill advertising all 6 /deals/
+  offers, CTA -> /deals/ (lightbox CSS preserved).
+- **Verify:** receipts row; live pill.
+
+## bh-mu3 - /deals/ festive rework - 2026-12-04
+
+- **Target:** /deals/
+- **Change:** garland bar out, flickering Christmas-light string up top, snow
+  across the whole viewport.
+- **Verify:** receipts row; live lights + snow.
+
+## bh-gear6 - festive OG card for article #36 - 2026-12-04
+
+- **Target:** /writing/holiday-gear-guide-2026/ og:image
+- **Change:** article og:image -> new festive 1200x630 card, fresh cache url.
+- **Verify:** receipts row.
+
+## bh-gear1 - article #36: Holiday Gear Guide 2026 - 2026-12-04
+
+- **Target:** new /writing/holiday-gear-guide-2026/
+- **Change:** "What I Actually Use, and the Deals I Pass Back" - six products
+  (Space One Pro, Loop Experience 2, Earpeace, Monos, MeUndies, hosting.com),
+  real discount math only ($199.99 -> $113.99, then $102.59 after the 10%
+  cashback - "I make $0"), custom OG collage, hub chip 35->36, llms/ai line +
+  count, sitemap lastmod, rss item, og-manifest, receipts row, IndexNow x3.
+- **Verify:** cache-busted fetch: article live (42,278 B), title correct,
+  receipts row verified.
+
+## bh-gear4 - hub image decode fix - 2026-12-04
+
+- **Target:** /holiday-gear-guide/ photos
+- **Change:** hub product photos were stored as base64 text - decoded to jpeg
+  in place.
+- **Verify:** receipts row; images serve image/jpeg.
+
+## bh-gear3 - hub photos + root og image - 2026-12-04
+
+- **Target:** /holiday-gear-guide/, root og-holiday-gear-2026.jpg
+- **Change:** product photo inserted before each of the 5 product titles
+  (needles on the mc-t spans), hero src -> local cover.jpg, root og jpg
+  written, DJC-twin card removed from the hub.
+- **Verify:** hub serves BHGEAR3-OK + all 5 img/*.jpg + cover.jpg (re-fetched
+  Dec 8); root og jpg 200 image/jpeg.
+
+## bh-gear2 - /holiday-gear-guide/ deals hub - 2026-12-04
+
+- **Target:** new /holiday-gear-guide/ on bryanhamilton.info
+- **Change:** one-page deals hub: live math + pending slots, 8 more-cards,
+  WebPage JSON-LD, llms/ai count bump 36->37, sitemap lastmod 2026-12-04,
+  2 receipts rows (BH + DJC twin), IndexNow BH key.
+- **Verify:** hub 200 (37,742 B re-fetched Dec 8), BHGEAR2-OK,
+  llms/sitemap/receipts surfaces in.
+
+## djc-gear1 - DJC holiday gear guide twin - 2026-12-04
+
+- **Target:** new /holiday-gear-guide/ on thedjcalendar.com
+- **Change:** static self-contained DJ edition of the BH hub: 6 product cards
+  DJ-framed, self-hosted og-holiday-gear-2026.jpg, WebPage + BreadcrumbList
+  JSON-LD, sitemap-pages insert, IndexNow DJC key.
+- **Verify:** page file 200 w/ DJCGEAR1-OK, og jpg 200, sitemap-pages entry.
+  NOTE: the /dir/ URL 301-loops (Cloudflare cached a pre-deploy 301) - page
+  PARKED Dec 3 per Bryan ("forget the djcalendar... fix bryanhamilton.info");
+  do not re-pitch unprompted.
+
+## bh-deals6 - partnership cards on /deals/ - 2026-12-04
+
+- **Target:** /deals/
+- **Change:** Loop, Earpeace and Monos cards added under MeUndies, all
+  UNDISCLOSED until codes land; ItemList positions 4-6.
+- **Verify:** all three deals-* cards resolve; receipts row.
+
+## bh-earpeace1 - /earpeace/ partnership page - 2026-12-04
+
+- **Target:** new /earpeace/
+- **Change:** Earpeace pitch page, orange #fb923c, generated product.jpg
+  (orange lanyard plugs + ticket stub), UNDISCLOSED deal slot
+  ($EP_CODE/$EP_PCT) ready to flip when terms land, own .htaccess
+  DirectoryIndex, full SAGA, IndexNow, self-delete.
+- **Verify:** /earpeace/ 200, product.jpg 200 image/jpeg, deals-earpeace card
+  resolves.
+
+## bh-monos1 - /monos/ partnership page - 2026-12-04
+
+- **Target:** new /monos/
+- **Change:** Monos pitch page, generated product.jpg (sage carry-on +
+  leather duffel), UNDISCLOSED deal slot, full SAGA (llms/ai/sitemap in).
+- **Verify:** /monos/ 200 + title, product.jpg 200 image/jpeg 57 KB,
+  og.php?a=monos 200 PNG, deals-monos card resolves. Found ALREADY RAN when a
+  rebuild was considered - curl the page before rebuilding any "not run"
+  worker.
+
+## bh-loop1 - /loop/ partnership page - 2026-12-04
+
+- **Target:** new /loop/
+- **Change:** Loop pitch page, teal #2dd4bf, generated product.jpg (teal
+  plugs in case + wristband), UNDISCLOSED deal slot ($LP_CODE/$LP_PCT), own
+  .htaccess DirectoryIndex, full SAGA, IndexNow, self-delete.
+- **Verify:** /loop/ 200, product.jpg 200 image/jpeg, deals-loop card
+  resolves.
+
+## bh-nlfix2 - hub cards + rss literal-\n cleanup - 2026-12-03
+
+- **Target:** /holiday-gear-guide/ hub cards + rss items
+- **Change:** escaped-newline text replaced with real newlines.
+- **Verify:** literal \n count 0 on both surfaces.
+
+## bh-meundies5 - MeUndies deals card - 2026-12-03
+
+- **Target:** /deals/
+- **Change:** MeUndies card under headphones, UNDISCLOSED until code lands;
+  ItemList position 3.
+- **Verify:** card resolves; receipts row.
+
+## bh-meundies1 - /meundies/ partnership page - 2026-12-03
+
+- **Target:** new /meundies/
+- **Change:** MeUndies showcase + pitch page - discount undisclosed for now,
+  a config block ($MU_CODE/$MU_PCT) flips it later; full SAGA.
+- **Verify:** /meundies/ 200 (re-fetched Dec 8, title live).
+
+## bh-disc1 - FTC referral disclosure - 2026-12-03
+
+- **Target:** Anker x Tomorrowland article + /deals/
+- **Change:** plain material-connection disclosure x1 each ($0 commission on
+  a Space One Pro purchase) + tour-tracking blurb; dev.to and Coder Legion
+  cuts carry the same line.
+- **Verify:** disclosure present once per surface.
+
+## bh-dealog1 - /deals/ holiday og image - 2026-12-01
+
+- **Target:** /deals/ og:image
+- **Change:** og:image -> static holiday 1200x630 card.
+- **Verify:** receipts row; og 200.
+
+## bhcopy1 - /deals/ heading copy - 2026-11-29
+
+- **Target:** homepage deal card + /deals/ h1
+- **Change:** "Two deals I'd buy myself" -> "Two things I've already bought".
+- **Verify:** receipts row.
+
 ## bhgifts1 - corner presents while the lightbox is open - 2026-11-28
 
 - **Target:** homepage bh-sc2 lightbox (screen corners, OUTSIDE the card)
