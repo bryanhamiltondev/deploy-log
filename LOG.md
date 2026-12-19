@@ -5,6 +5,12 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhrfix3 - Code Jesus rename + chat greeting + repo count 36 - 2026-12-19
+
+- **Target:** index.html, about/index.html, llms.txt, ai.txt, api/metrics.json, ops/index.php, chief/index.html, carousel-of-progress/index.html, receipts/index.html.
+- **Change:** homepage chat greeting -> "You are now speaking to Code Jesus, how may I assist you?" + second line "Code Jesus aka Chief - Bryan built this site with my guidance" + clickable nav chips (resume / projects / The DJ Calendar / book a call) styled like the topic chips; chat avatar title -> "Code Jesus aka Chief", co-sign line -> "co-signed by Code Jesus"; ALL agent references -> Code Jesus: chief persona flips (intro, hero alt, "I am Code Jesus" first-person, tagline), carousel host line + "A Chief. A Code Jesus with a job title.", ops footer credit + meta desc + BRYANHAMILLTON radar typo fix, llms/ai intro lines; repo count 35 -> 36 (mission-control cut as #36) on homepage x3 needles + about + llms/ai + metrics.json (receipts total -> 389, latest_ship -> Dec 19); counters builds 301 -> 303, receipts 320 -> 389; receipts row; IndexNow x4 URLs. 20 guarded changes, abort-on-failure cascade, per-file .bhrfix3bak backups.
+- **Verify:** live cache-busted Dec 19: greeting byte-exact, chips + avatar title + co-sign in, zero "35 open-source repos on GitHub", count-up cards 36/303/389, chief 0 AI-agent/Littlebird, ops CODE JESUS + typo gone, carousel clean, llms/ai clean, metrics public_repos 36, about 36, receipts row present, worker self-deleted 404. Fixture: DRY byte-identical -> GO 20/20 -> re-run all-SKIP.
+
 ## bh-ops1 - /ops/ MISSION CONTROL status deck - 2026-12-19
 
 - **Target:** new /ops/ on bryanhamilton.info (index.php + .htaccess DirectoryIndex + og.jpg).
