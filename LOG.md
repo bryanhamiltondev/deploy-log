@@ -5,6 +5,12 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bh-hireog2 - /hire/ og card regen: 389+ deploys, og2.jpg - 2026-12-19
+
+- **Target:** hire/index.html (og:image, twitter:image, JSON-LD image) + new hire/og2.jpg.
+- **Change:** /hire/ share card stat line + terminal receipts line "320+ verified deploys" -> "389+"; whoami line already 25+ yrs (fixed in the Dec 19 og redesign - the ledger's "20+ yrs" note was stale). New card shipped as og2.jpg (new filename = scraper cache-bust, mirrors the bh-mu1 pattern); 3 refs flipped. PIL render, same design language (kicker, headline, cyan rule, stat line, terminal mock, EQ bars).
+- **Verify:** live cache-busted Dec 19: og2.jpg 200 79,051 B byte-identical to fixture (md5 match), 3 og2 refs + zero old og.jpg refs on /hire/, receipts row present, worker self-deleted 404, IndexNow 200. Fixture: DRY byte-identical -> GO clean.
+
 ## bhrfix3 - Code Jesus rename + chat greeting + repo count 36 - 2026-12-19
 
 - **Target:** index.html, about/index.html, llms.txt, ai.txt, api/metrics.json, ops/index.php, chief/index.html, carousel-of-progress/index.html, receipts/index.html.
