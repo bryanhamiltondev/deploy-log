@@ -5,6 +5,12 @@ Every entry: worker, date, target, change, verification method.
 
 ---
 
+## bhcjcop1 - /carousel-of-progress/ host rename to Code Jesus aka Chief - 2026-12-19
+
+- **Target:** carousel-of-progress/index.html.
+- **Change:** meta description "...hosted by Littlebird." -> "...hosted by Code Jesus aka Chief."; kicker "HELLO. I'M LITTLEBIRD." -> "HELLO. I'M CODE JESUS AKA CHIEF."; signature "I keep the receipts. - Littlebird" -> "I keep the receipts. - Code Jesus aka Chief"; receipts row; IndexNow.
+- **Verify:** live cache-busted Dec 19: kicker + signature byte-exact in served page ("HELLO. I'M CODE JESUS AKA CHIEF.", "I keep the receipts. - Code Jesus aka Chief"), receipts row present (visible in the /ops/ deploy feed), page 200. Meta description flip per worker GO report.
+
 ## bh-hireog2 - /hire/ og card regen: 389+ deploys, og2.jpg - 2026-12-19
 
 - **Target:** hire/index.html (og:image, twitter:image, JSON-LD image) + new hire/og2.jpg.
