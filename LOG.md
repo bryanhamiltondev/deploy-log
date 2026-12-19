@@ -3,6 +3,18 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-santa1 + santafix1-4 - Santa tracker + RPFD truck - 2026-12-19
+
+- **Target:** homepage index.html (seasonal payload) + assets/img/bh-santa-truck.webp (v2).
+- **Change:** Santa banner "SANTA IS VISITING ROCHELLE PARK TONIGHT WITH CANDY!" + embedded OSM mini-map of Rochelle Park NJ 07662 (189 real street ways, no tile dependency), RPFD fire truck popping on random street segments every 3.8s; santafix4 swaps in the modern RPFD pumper asset (webp 804x380, ?v=2). Z-order: above page/Grinch/popup chrome, below chat + jump palette; Grinch nudged 15px down; no voice-over; viewer-facing expiry 2026-12-20T00:00:00-05:00.
+- **Verify:** live cache-busted Dec 19: banner byte-exact + bh-santa-truck.webp?v=2 in served homepage bytes. Arc lessons: unclosed #bh-gift-lb lightbox swallowed the payload (boot now relocates to document.body); z-index chain santa 2147483010 / chat 2147483020 / jump 2147483030.
+
+## bh-hessvid1 + bh-hesspg1 - Hess truck video ad on /deals/ - 2026-12-19
+
+- **Target:** deals/hess-ad.mp4 + deals/hess-poster.jpg (new), deals/index.html, receipts/index.html, .htaccess.
+- **Change:** 11s 960x540 video ad (4.0MB, 4 Ken Burns scenes + end card "$49.99 - SOLD OUT AT HESSTOYTRUCK.COM / STILL AVAILABLE ON AMAZON") inserted as the FIRST deal card on /deals/ - kicker HESS TOY TRUCK 2026, headline "This year's Hess truck: sold out, still gettable", inline muted autoplay loop video, Amazon link as a plain link (no referral, no cut), honest sold-out/Amazon copy; receipts row at head; x-ship-rev -> r32, x-ship-count -> 181; IndexNow /deals/.
+- **Verify:** live cache-busted Dec 19: mp4 200 3,993,097B video/mp4, poster 200 333,146B, 8 deal cards with bh-hess1 card first, Amazon dp link + "not a referral link" in served bytes, receipts row present, headers r32/181, both workers self-deleted 404. Fixture: DRY -> GO clean -> idempotent re-run all-SKIP, no double header bump.
+
 ---
 
 ## bhcjcop1 - /carousel-of-progress/ host rename to Code Jesus aka Chief - 2026-12-19
