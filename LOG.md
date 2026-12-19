@@ -3,6 +3,12 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-gcat1 - Gift Catalog, Holiday 2026 (/gift-catalog/) - 2026-12-19
+
+- **Target:** new gift-catalog/ on bryanhamilton.info (index.html + og.jpg), llms.txt, ai.txt, sitemap.xml, og-manifest.json, receipts/index.html, .htaccess.
+- **Change:** vintage department-store Christmas catalog: cream paper grain, red/green/gold masthead (BRYAN HAMILTON'S GIFT CATALOG - Holiday 2026 Edition - Rochelle Park, N.J.), green IN THIS ISSUE strip, all 8 deals as numbered catalog items (No. 01-08) with sepia photo frames, honest status badges (SOLD OUT AT THE SOURCE / LIVE NOW / CODE PENDING), strike-through price lines ($49.99 Hess with the commercial playing inline; $113.99 Space One Pro $102.59 effective; $44.50 MeUndies onesie; three pending partner codes disclosed as pending; Monos -15%; hosting -40%), per-item plain/referral footnotes. Static vintage og.jpg 1200x630 (PIL, cream/red/green). Full SAGA: llms + ai entries after the gift-shop lines, sitemap url, og-manifest key (pre-write json_decode gate), receipts row, x-ship-rev -> r33, count -> 182, IndexNow.
+- **Verify:** live cache-busted Dec 19: page 200 16,259 B, 8 items + No. 01-08 plates + canonical + 3 og.jpg refs + inline hess-ad.mp4, og.jpg 200 88,558 B image/jpeg, llms/ai/sitemap/og-manifest/receipts each contain the entry, headers r33/182, worker self-deleted 404. Fixture: first GO caught 2 builder bugs (verify needle counted its own CSS rule; missing idempotence marker), patched, re-fixture 9/9 clean, idempotent re-run all-SKIP with no double bump.
+
 ## bh-santa1 + santafix1-4 - Santa tracker + RPFD truck - 2026-12-19
 
 - **Target:** homepage index.html (seasonal payload) + assets/img/bh-santa-truck.webp (v2).
