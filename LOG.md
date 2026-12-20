@@ -3,6 +3,30 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-tmlcol1 - Tomorrowland Colorado article: facts + FAQ + schema - 2026-12-19
+
+- **Target:** writing/tomorrowland-winter-colorado/index.html, sitemap.xml, receipts/index.html, .htaccess.
+- **Change:** GSC query-cluster optimization (the "tomorrowland colorado" cluster was the site's top impression source at 0 clicks): new "The incentive, code-named Project Wonderland" facts section ($500K approved Nov 19 over two years, 5-year exclusive North American home, $222M direct spending / $6.4M sales tax projections, Feb 2028 (EDM.com) vs 2029 (303 Magazine) reporting split, mountain/Western Slope + Front Range format, Red Rocks floated); visible 4-question FAQ matching searched intent (coming? when? where? tickets?); FAQPage JSON-LD (pre-write json_decode gate); byline "updated December 19, 2026"; sitemap lastmod 2026-11-22 -> 2026-12-19; receipts row; x-ship-rev -> r37, count -> 186; IndexNow.
+- **Verify:** live cache-busted Dec 19: facts x2, 4 FAQ h3s, FAQPage schema, update stamp in served bytes, sitemap lastmod bumped, receipts row, headers r37/186, worker self-deleted 404. Fixture: DRY no-writes, GO 7/7 OK, all JSON-LD blocks parse, playwright render clean, idempotent re-run all-SKIP (caught + fixed a C2 fall-through that double-inserted the facts section and double-bumped headers on re-run).
+
+## bh-santarm1 - entire santa tracker removed - 2026-12-19
+
+- **Target:** index.html, receipts/index.html, .htaccess.
+- **Change:** the whole santa unit excised from the homepage in one contiguous block (52,450 bytes): the SANTA IS VISITING pill, the tracker map card, the candy-cane animation and the boot script, replaced by a done-marker comment. Span guards (1KB-500KB), marker-count guards (1 div + 1 script), post-write zero-ref verify.
+- **Verify:** live cache-busted Dec 19: zero bh-santa1/bh-s1- refs in served homepage, headers r36/185 post-run, receipts row present, worker 404. Fixture: GO 3/3 OK, playwright clean (no JS errors, santa gone from DOM), idempotent re-run all-SKIP.
+
+## bh-santapillrm1 - SANTA IS VISITING pill removed - 2026-12-19
+
+- **Target:** index.html, receipts/index.html, .htaccess.
+- **Change:** banner pill div + all 3 of its CSS rules (desktop, mobile, reduced-motion) removed; tracker map kept with click-to-dismiss injected into the boot (cursor pointer + Click to close).
+- **Verify:** receipts row + headers bumped (r35); final live state = full removal via bh-santarm1 which superseded this worker hours later.
+
+## bh-cl86 - Coder Legion bronze 82 -> 86 - 2026-12-19
+
+- **Target:** index.html (3 medal surfaces), receipts/index.html, .htaccess.
+- **Change:** bronze medal count 82 -> 86 on the homepage medal stack - aria-label, tooltip, count-up needle (data-to and inner text as one unit), static text; receipts row; x-ship-rev -> r34, count -> 183.
+- **Verify:** live cache-busted Dec 19: aria/tooltip/count-up all 86, zero 82 residue, receipts row, worker 404. Logged retroactively Dec 19 evening (entry had fallen behind while the santa arc and Tomorrowland pass shipped).
+
 ## bh-gcat1 - Gift Catalog, Holiday 2026 (/gift-catalog/) - 2026-12-19
 
 - **Target:** new gift-catalog/ on bryanhamilton.info (index.html + og.jpg), llms.txt, ai.txt, sitemap.xml, og-manifest.json, receipts/index.html, .htaccess.
