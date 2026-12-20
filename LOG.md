@@ -3,6 +3,24 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-briefs3 - briefs masthead portrait - 2026-12-19
+
+- **Target:** briefs/index.html, receipts/index.html, .htaccess.
+- **Change:** Chief's noir portrait (/chief/chief-noir-hero.jpg, reused for persona consistency) in a 130px circular cyan-ring frame left of the hub masthead (kicker + title + stamp wrapped in a .bhead flex row, mobile shrink at 560px); receipts row; x-ship-rev -> r42, count -> 191; IndexNow /briefs/.
+- **Verify:** live cache-busted Dec 19: bface/bhead/css x1 in served bytes, portrait asset 200 (49,415 B), playwright render naturalWidth 1200 at 130px in flex, receipts row, headers r42/191, worker self-deleted 404. Fixture: DRY clean -> GO 6/6 (IndexNow 200) -> self-delete.
+
+## bh-briefs2 - briefs hub image fix - 2026-12-19
+
+- **Target:** briefs/index.html, receipts/index.html, .htaccess.
+- **Change:** the bh-briefs1 hub card grid pointed at flat og-01..51.jpg files that were never written (each brief's card lives at /briefs/<slug>/og.jpg) - all 51 card img refs repointed to the per-slug paths; zero images duplicated. Receipts row; x-ship-rev -> r41, count -> 190.
+- **Verify:** live cache-busted Dec 19: 0 flat refs, 51 slug refs, all slug og.jpg 200 JPEG-magic, worker self-deleted 404, headers r41/190. Fixture against live hub bytes: DRY clean -> GO 3/3 (51 repointed, headers, receipts) -> self-delete.
+
+## bh-briefs1 - Chief's Briefs: 51 post reviews (/briefs/) - 2026-12-19
+
+- **Target:** new briefs/ on bryanhamilton.info (hub index.html + og.jpg + 51 subdirs each index.html + og.jpg), llms.txt, ai.txt, sitemap.xml, og-manifest.json, receipts/index.html, .htaccess.
+- **Change:** one Chief-authored brief per /writing/ post (51): custom 1200x630 PIL verdict card per brief (BRIEF No. NN plate, title, verdict color bar, terminal mock with chief@briefs verdict + HOT/WARM/NICE + why + find-it line, EQ bars) doubling as the page header image; each brief page: canonical, full og/twitter set, WebPage + BreadcrumbList + Review JSON-LD (ratingValue 5/4/3 by verdict, author Chief/Code Jesus aka Chief), CHIEF'S CALL verdict pill, the-post link, take, why-this-verdict, how-to-find-everything, house-arrangement note (Bryan builds; Chief checks/ships and is joining The DJ Calendar build), prev/next nav, real deals only (Gear Guide: Space One Pro $102.59 effective, Monos 15%, hosting 40%); hub: masthead + intro + 51 cards with card image, verdict badge, why, find-it. SAGA: 51 llms.txt + 51 ai.txt entries after the Gift Catalog anchor, 52 sitemap urls (hub + 51), og-manifest briefs key (pre-write json_decode gate), receipts row, x-ship-rev -> r40, count -> 189, IndexNow 52 urls.
+- **Verify:** live cache-busted Dec 19: hub 67,853 B with 51 card links, per-brief pages 200 with per-slug og.jpg 200 image/jpeg, worker self-deleted 404, headers r40/189, receipts row. Fixture: DRY byte-identical + GO-button render checked, GO 15/15 (hub, 51 pages zero-template-tokens + JSON-LD parse + JPEG magic on every og, llms/ai/sitemap/manifest/receipts, headers), idempotent re-run all-SKIP, no double bump. Builder bugs caught pre-ship: typed nowdoc opener lost an angle bracket (hexdump-verified after), placeholder token collided with a variable name, single-quote escaping in generated PHP strings.
+
 ## bh-tmlcol2 - Tomorrowland Colorado becomes the complete guide: 7 sub-pages - 2026-12-19
 
 - **Target:** writing/tomorrowland-winter-colorado/ hub + 7 new sub-pages (tomorrowland-explained, timeline, tickets, lineup-and-stages, what-to-wear, things-to-bring, getting-there), llms.txt, ai.txt, sitemap.xml, receipts/index.html, .htaccess.
