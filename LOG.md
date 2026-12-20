@@ -3,6 +3,18 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-tmlcol2 - Tomorrowland Colorado becomes the complete guide: 7 sub-pages - 2026-12-19
+
+- **Target:** writing/tomorrowland-winter-colorado/ hub + 7 new sub-pages (tomorrowland-explained, timeline, tickets, lineup-and-stages, what-to-wear, things-to-bring, getting-there), llms.txt, ai.txt, sitemap.xml, receipts/index.html, .htaccess.
+- **Change:** the Tomorrowland Colorado article became THE guide: hub got a "complete guide" block (guide-hero.jpg, the official Winter aftermovie embed, links to all sub-pages, official-flyers status line); 7 sub-pages under the hub, each with static og.jpg (1200x630 PIL cards) + hero art (5 generated illustrations + 2 PIL infographics: editions table, announcement timeline, French price sheet), WebPage + BreadcrumbList JSON-LD (FAQPage on explained/tickets/lineup), official trailer (h6x6vCPbzHE, Winter 2020) on explained + aftermovie (lw-YdWZk5Dc, Winter 2024) on lineup and hub - labeled by actual year; content grounded in the French 2026 precedent (Mar 21-28 Alpe d'Huez, EUR 735/560 tickets, Main Stage/CORE/Orbyz/Reflection of Love, real 2026 artist list) + Project Wonderland facts; no invented lineup/prices, official flyers stated as nonexistent with press-room pointer; 7 llms/ai entries, 7 sitemap urls, receipts row, x-ship-rev -> r39, count -> 188, IndexNow (8 urls).
+- **Verify:** live cache-busted Dec 19: hub guide-block + iframe + guide-hero 200 (236,132 B); all 7 pages 200, zero @@ tokens, JSON-LD parses, og.jpg + hero.jpg 200 each; llms/ai/sitemap 7 entries each; receipts row present; headers r39/188; worker self-deleted 404. Fixture: DRY byte-identical, GO 21/21 (caught + fixed a sequential-str_replace token bug - body carrying @@HUBURL@@ needed a second pass), idempotent re-run all-SKIP, no double bump.
+
+## bh-repo37 - tomorrowland-colorado cut as repo #37 + count sweep 36 -> 37 - 2026-12-19
+
+- **Target:** new public repo bryanhamiltondev/tomorrowland-colorado (README = live article, commit 70283bf); profile README count flip (commit afe7eec); index.html (og/twitter desc, FAQ answers x3, count-up cards x2), about/index.html, llms.txt, ai.txt, api/metrics.json, receipts/index.html, .htaccess.
+- **Change:** the Tomorrowland Colorado article cut as repo #37 (article-as-README, Anker pattern: absolute URLs + sources footer); every live "36 open-source repos" claim bumped to 37 (og desc, twitter desc, 3 FAQ answers, 2 count-up cards data-count+text as one needle, about, llms/ai, metrics.json with pre-write json_decode gate); receipts row; x-ship-rev -> r38, count -> 187; IndexNow.
+- **Verify:** live cache-busted Dec 19: zero "36 open-source" on homepage, all homepage needles at 37, about/llms/ai at 37, metrics public_repos 37, receipts row, headers r38/187 post-run (r39/188 after bh-tmlcol2), worker self-deleted 404. Fixture: DRY byte-identical, GO 11/11, idempotent re-run all-SKIP. (.htaccess guard: min-byte floor rejected the tiny fixture mock - padded; header bump made line-based/format-tolerant since live .htaccess cannot be fetched over HTTP.)
+
 ## bh-tmlcol1 - Tomorrowland Colorado article: facts + FAQ + schema - 2026-12-19
 
 - **Target:** writing/tomorrowland-winter-colorado/index.html, sitemap.xml, receipts/index.html, .htaccess.
@@ -80,7 +92,7 @@ Every entry: worker, date, target, change, verification method.
 ## bh-cop1 - /carousel-of-progress/ rotating-theater tribute - 2026-12-19
 
 - **Target:** new /carousel-of-progress/ on bryanhamilton.info
-- **Change:** the site's December told as a rotating theater: 3D stage ring (pure CSS transforms) revolves through four acts of the 2026 build; chasing marquee bulbs, velvet curtains, footlights, NOW SHOWING ticker, act buttons + swipe, hover-pause, reduced-motion safe. Host intro = Littlebird first person. Static og.jpg (marquee + four-act terminal mock). Full SAGA: llms/ai, sitemap, receipts row, IndexNow.
+- **Change:** the site's year told as a rotating theater: 3D stage ring (pure CSS transforms) revolves through four acts of the 2026 build; chase-light marquee, velvet curtains, footlights, NOW SHOWING ticker, act buttons + swipe, hover-pause, reduced-motion safe. Host intro = agent first person. Static og.jpg (marquee + four-act terminal mock). Full SAGA: llms/ai, sitemap, receipts row, IndexNow.
 - **Verify:** page + og 200 cache-busted (og 1200x630), llms/sitemap/receipts live, worker self-deleted (Dec 19). First Rule-22 POST-GO worker - DRY renders the GO form.
 
 ## DJC Dec 19 batch - city ICS + Artist of the Week + /near-me/ v2 - 2026-12-19
