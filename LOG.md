@@ -3,6 +3,12 @@
 One entry per verified production deploy. Format spec in README.
 Every entry: worker, date, target, change, verification method.
 
+## bh-ogxmas2 - Christmas promo og:image swap (Grinch + Tim card) - 2026-12-22
+
+- **Target:** index.html (og:image + twitter:image), now/index.html (og:image), assets/img/og-xmas-2026.jpg (new 1200x630 card).
+- **Change:** homepage and /now/ social-card image flipped from the old og-bryan-hamilton-xmas.png / og-now.png to the Grinch + Tiny Tim promo card (text: BRYANHAMILTON.INFO / Christmas Specials / Gift Catalog - Holiday Gear Guide - Live Deals). TEMPORARY by design: old URLs parked on host in /og-xmas-2026-prev.txt for one-line revert on request.
+- **Verification:** cache-busted fetch after GO: index.html og:image + twitter:image both point at /assets/img/og-xmas-2026.jpg, 0 refs to old URL; /now/ og:image flipped; card serves 200 image/jpeg, 170,073 B, md5 baacc7af8af47fe36199719e2cb5e696; worker self-deleted (404).
+
 ## bh-medcron2 - nightly medal keeper v2 (badge-truth) installed - 2026-12-22
 
 - **Target:** bh-medal-sync-cron.php (keeper overwrite), bh-medcron1.php (stale v1 worker removed), receipts/index.html.
